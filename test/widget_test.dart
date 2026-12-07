@@ -3,6 +3,8 @@ import 'package:nile_pocket/app/app.dart';
 import 'package:nile_pocket/core/currency/currency.dart';
 import 'package:nile_pocket/core/currency/exchange_rates.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
 
 void main() {
   test('ExchangeRates converts through USD', () {
@@ -13,6 +15,8 @@ void main() {
 
   testWidgets('App starts on the Convert tab', (tester) async {
     SharedPreferences.setMockInitialValues({});
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.empty();
     await tester.pumpWidget(const NilePocketApp());
     await tester.pumpAndSettle();
 
