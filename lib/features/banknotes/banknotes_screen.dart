@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nile_pocket/core/widgets/app_bar_title.dart';
 import 'package:nile_pocket/core/currency/rates_controller.dart';
 import 'package:nile_pocket/core/theme/app_theme.dart';
 import 'package:nile_pocket/core/widgets/currency_chips.dart';
@@ -32,7 +33,7 @@ class _BanknotesScreenState extends State<BanknotesScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Banknotes')),
+      appBar: AppBar(title: const AppBarTitle('Banknotes')),
       body: ListenableBuilder(
         listenable: _controller,
         builder: (context, _) {

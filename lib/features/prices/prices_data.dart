@@ -210,7 +210,8 @@ const defaultPriceItems = [
     average: 100,
     low: 80,
     high: 150,
-    note: 'No meters: agree first. Uber does not work in Luxor; Careem and InDrive do',
+    note:
+        'No meters: agree first. Uber does not work in Luxor; Careem and InDrive do',
   ),
   PriceItem(
     id: 'luxor_airport_taxi',

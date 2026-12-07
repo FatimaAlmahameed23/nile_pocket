@@ -26,9 +26,9 @@ class SosStorage {
   }
 
   Future<void> saveContacts(List<PersonalContact> contacts) => _prefs.setString(
-        _contactsKey,
-        jsonEncode([for (final c in contacts) c.toJson()]),
-      );
+    _contactsKey,
+    jsonEncode([for (final c in contacts) c.toJson()]),
+  );
 
   Future<HotelInfo> loadHotel() async {
     final raw = await _prefs.getString(_hotelKey);

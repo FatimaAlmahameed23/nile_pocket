@@ -34,7 +34,10 @@ class SectionTitle extends StatelessWidget {
                 if (subtitle != null)
                   Text(
                     subtitle!,
-                    style: const TextStyle(color: AppColors.brown, fontSize: 12),
+                    style: const TextStyle(
+                      color: AppColors.brown,
+                      fontSize: 12,
+                    ),
                   ),
               ],
             ),

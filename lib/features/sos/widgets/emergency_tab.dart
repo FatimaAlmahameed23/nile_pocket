@@ -15,7 +15,8 @@ class EmergencyTab extends StatelessWidget {
           title: 'Egypt emergency numbers',
           subtitle: 'Tap to call. Calls use the mobile network, not internet.',
         ),
-        for (final item in egyptEmergencyNumbers) EmergencyNumberTile(item: item),
+        for (final item in egyptEmergencyNumbers)
+          EmergencyNumberTile(item: item),
       ],
     );
   }

@@ -59,7 +59,10 @@ class ContactTile extends StatelessWidget {
                 if (contact.description.isNotEmpty)
                   Text(
                     contact.description,
-                    style: const TextStyle(color: AppColors.darkBrown, fontSize: 12),
+                    style: const TextStyle(
+                      color: AppColors.darkBrown,
+                      fontSize: 12,
+                    ),
                   ),
               ],
             ),

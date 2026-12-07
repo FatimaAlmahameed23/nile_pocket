@@ -9,6 +9,6 @@ const Map<Currency, List<int>> _noteValues = {
 };
 
 List<Banknote> banknotesFor(Currency currency) => [
-      for (final v in _noteValues[currency] ?? const <int>[])
-        Banknote(currency: currency, value: v),
-    ];
+  for (final v in _noteValues[currency] ?? const <int>[])
+    Banknote(currency: currency, value: v),
+];

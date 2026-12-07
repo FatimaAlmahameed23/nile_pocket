@@ -27,23 +27,24 @@ class PriceItem {
   bool get hasRange => low < high;
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'category': category.name,
-        'average': average,
-        'low': low,
-        'high': high,
-        'note': note,
-      };
+    'id': id,
+    'name': name,
+    'category': category.name,
+    'average': average,
+    'low': low,
+    'high': high,
+    'note': note,
+  };
 
   factory PriceItem.fromJson(Map<String, dynamic> json) => PriceItem(
-        id: json['id'] as String,
-        name: json['name'] as String,
-        category: PriceCategory.values.asNameMap()[json['category']] ??
-            PriceCategory.other,
-        average: (json['average'] as num).toDouble(),
-        low: (json['low'] as num).toDouble(),
-        high: (json['high'] as num).toDouble(),
-        note: json['note'] as String? ?? '',
-      );
+    id: json['id'] as String,
+    name: json['name'] as String,
+    category:
+        PriceCategory.values.asNameMap()[json['category']] ??
+        PriceCategory.other,
+    average: (json['average'] as num).toDouble(),
+    low: (json['low'] as num).toDouble(),
+    high: (json['high'] as num).toDouble(),
+    note: json['note'] as String? ?? '',
+  );
 }

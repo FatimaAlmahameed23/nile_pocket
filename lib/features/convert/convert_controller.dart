@@ -21,9 +21,9 @@ class ConvertController extends ChangeNotifier {
   double get unitRate => rates.convert(1, from, to);
 
   List<({Currency currency, double value})> get otherValues => [
-        for (final c in Currency.values)
-          if (c != from) (currency: c, value: rates.convert(amount, from, c)),
-      ];
+    for (final c in Currency.values)
+      if (c != from) (currency: c, value: rates.convert(amount, from, c)),
+  ];
 
   void setAmountFromText(String text) {
     amount = double.tryParse(text) ?? 0;
@@ -52,8 +52,7 @@ class ConvertController extends ChangeNotifier {
   Future<void> updateRates({
     required double egpPerUsd,
     required double jodPerUsd,
-  }) =>
-      _rates.update(egpPerUsd: egpPerUsd, jodPerUsd: jodPerUsd);
+  }) => _rates.update(egpPerUsd: egpPerUsd, jodPerUsd: jodPerUsd);
 
   @override
   void dispose() {

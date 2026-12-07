@@ -16,11 +16,11 @@ enum ContactType {
   bool get isPhone => this == phone || this == whatsapp;
 
   String get valueHint => switch (this) {
-        ContactType.phone || ContactType.whatsapp =>
-          'With country code, e.g. +20 100 123 4567',
-        ContactType.instagram || ContactType.facebook => 'Username',
-        ContactType.other => 'Username or link',
-      };
+    ContactType.phone ||
+    ContactType.whatsapp => 'With country code, e.g. +20 100 123 4567',
+    ContactType.instagram || ContactType.facebook => 'Username',
+    ContactType.other => 'Username or link',
+  };
 }
 
 class PersonalContact {
@@ -46,8 +46,10 @@ class PersonalContact {
     final handle = v.startsWith('@') ? v.substring(1) : v;
     return switch (type) {
       ContactType.phone => phoneUri(v),
-      ContactType.whatsapp =>
-        Uri.https('wa.me', '/${v.replaceAll(RegExp(r'[^0-9]'), '')}'),
+      ContactType.whatsapp => Uri.https(
+        'wa.me',
+        '/${v.replaceAll(RegExp(r'[^0-9]'), '')}',
+      ),
       ContactType.instagram => Uri.https('instagram.com', '/$handle'),
       ContactType.facebook => Uri.https('facebook.com', '/$handle'),
       ContactType.other => v.startsWith('http') ? Uri.tryParse(v) : null,
@@ -55,14 +57,15 @@ class PersonalContact {
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'type': type.name,
-        'value': value,
-        'description': description,
-      };
+    'id': id,
+    'name': name,
+    'type': type.name,
+    'value': value,
+    'description': description,
+  };
 
-  factory PersonalContact.fromJson(Map<String, dynamic> json) => PersonalContact(
+  factory PersonalContact.fromJson(Map<String, dynamic> json) =>
+      PersonalContact(
         id: json['id'] as String,
         name: json['name'] as String,
         type: ContactType.values.asNameMap()[json['type']] ?? ContactType.other,

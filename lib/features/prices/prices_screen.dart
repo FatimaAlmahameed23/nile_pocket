@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nile_pocket/core/widgets/app_bar_title.dart';
 import 'package:nile_pocket/core/currency/rates_controller.dart';
 import 'package:nile_pocket/core/theme/app_theme.dart';
 import 'package:nile_pocket/features/prices/price_item.dart';
@@ -84,7 +85,7 @@ class _PricesScreenState extends State<PricesScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Prices'),
+        title: const AppBarTitle('Prices'),
         actions: [
           IconButton(
             tooltip: 'Add item',

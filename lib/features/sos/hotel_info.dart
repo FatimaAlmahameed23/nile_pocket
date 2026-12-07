@@ -21,24 +21,30 @@ class HotelInfo {
   /// Check-out time, Wi-Fi password, booking number...
   final String notes;
 
-  bool get isEmpty => [name, phone, address, addressArabic, room, notes]
-      .every((f) => f.trim().isEmpty);
+  bool get isEmpty => [
+    name,
+    phone,
+    address,
+    addressArabic,
+    room,
+    notes,
+  ].every((f) => f.trim().isEmpty);
 
   Map<String, dynamic> toJson() => {
-        'name': name,
-        'phone': phone,
-        'address': address,
-        'addressArabic': addressArabic,
-        'room': room,
-        'notes': notes,
-      };
+    'name': name,
+    'phone': phone,
+    'address': address,
+    'addressArabic': addressArabic,
+    'room': room,
+    'notes': notes,
+  };
 
   factory HotelInfo.fromJson(Map<String, dynamic> json) => HotelInfo(
-        name: json['name'] as String? ?? '',
-        phone: json['phone'] as String? ?? '',
-        address: json['address'] as String? ?? '',
-        addressArabic: json['addressArabic'] as String? ?? '',
-        room: json['room'] as String? ?? '',
-        notes: json['notes'] as String? ?? '',
-      );
+    name: json['name'] as String? ?? '',
+    phone: json['phone'] as String? ?? '',
+    address: json['address'] as String? ?? '',
+    addressArabic: json['addressArabic'] as String? ?? '',
+    room: json['room'] as String? ?? '',
+    notes: json['notes'] as String? ?? '',
+  );
 }

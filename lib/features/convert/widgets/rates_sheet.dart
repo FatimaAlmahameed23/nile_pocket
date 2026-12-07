@@ -72,9 +72,9 @@ class _RatesSheetState extends State<_RatesSheet> {
           Text(
             'Exchange rates',
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: AppColors.darkBrown,
-                ),
+              fontWeight: FontWeight.w700,
+              color: AppColors.darkBrown,
+            ),
           ),
           const SizedBox(height: 6),
           const Text(
