@@ -16,7 +16,8 @@ class PricesStorage {
     try {
       final list = jsonDecode(raw) as List<dynamic>;
       return [
-        for (final item in list) PriceItem.fromJson(item as Map<String, dynamic>),
+        for (final item in list)
+          PriceItem.fromJson(item as Map<String, dynamic>),
       ];
     } catch (_) {
       return null; // unreadable data: fall back to defaults
@@ -24,7 +25,7 @@ class PricesStorage {
   }
 
   Future<void> save(List<PriceItem> items) => _prefs.setString(
-        _itemsKey,
-        jsonEncode([for (final i in items) i.toJson()]),
-      );
+    _itemsKey,
+    jsonEncode([for (final i in items) i.toJson()]),
+  );
 }

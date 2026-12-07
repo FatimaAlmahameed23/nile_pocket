@@ -8,7 +8,7 @@ import 'package:nile_pocket/features/prices/prices_storage.dart';
 
 class PricesController extends ChangeNotifier {
   PricesController(this._rates, {PricesStorage? storage})
-      : _storage = storage ?? PricesStorage() {
+    : _storage = storage ?? PricesStorage() {
     _rates.addListener(notifyListeners);
   }
 
@@ -25,7 +25,10 @@ class PricesController extends ChangeNotifier {
 
   List<PriceItem> get visibleItems => selected == null
       ? _items
-      : [for (final i in _items) if (i.category == selected) i];
+      : [
+          for (final i in _items)
+            if (i.category == selected) i,
+        ];
 
   /// EGP → JOD with the rates saved in the Convert tab.
   double inJod(double egp) =>
@@ -53,7 +56,10 @@ class PricesController extends ChangeNotifier {
   }
 
   Future<void> deleteItem(String id) async {
-    _items = [for (final i in _items) if (i.id != id) i];
+    _items = [
+      for (final i in _items)
+        if (i.id != id) i,
+    ];
     await _persist();
   }
 

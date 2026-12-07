@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nile_pocket/core/widgets/app_bar_title.dart';
 import 'package:nile_pocket/core/theme/app_theme.dart';
 import 'package:nile_pocket/features/sos/sos_controller.dart';
 import 'package:nile_pocket/features/sos/widgets/contacts_tab.dart';
@@ -33,7 +34,7 @@ class _SosScreenState extends State<SosScreen> {
       length: 3,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('SOS'),
+          title: const AppBarTitle('SOS'),
           bottom: const TabBar(
             labelColor: AppColors.darkBrown,
             unselectedLabelColor: AppColors.brown,

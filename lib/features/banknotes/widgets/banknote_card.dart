@@ -46,7 +46,10 @@ class BanknoteCard extends StatelessWidget {
           const SizedBox(height: 4),
           const Text(
             'Worth about',
-            style: TextStyle(color: AppColors.brown, fontWeight: FontWeight.w600),
+            style: TextStyle(
+              color: AppColors.brown,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           const SizedBox(height: 8),
           Row(

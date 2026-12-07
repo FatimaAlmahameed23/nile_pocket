@@ -62,8 +62,10 @@ class _BanknoteViewerState extends State<BanknoteViewer>
         )
         ..scale(_doubleTapScale);
     }
-    _zoomTween = Matrix4Tween(begin: _transform.value, end: target)
-        .animate(CurvedAnimation(parent: _zoomAnim, curve: Curves.easeOut));
+    _zoomTween = Matrix4Tween(
+      begin: _transform.value,
+      end: target,
+    ).animate(CurvedAnimation(parent: _zoomAnim, curve: Curves.easeOut));
     _zoomAnim.forward(from: 0);
   }
 

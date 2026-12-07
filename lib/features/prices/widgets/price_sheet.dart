@@ -28,10 +28,8 @@ Future<PriceSheetResult?> showPriceSheet(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    builder: (_) => _PriceForm(
-      existing: existing,
-      initialCategory: initialCategory,
-    ),
+    builder: (_) =>
+        _PriceForm(existing: existing, initialCategory: initialCategory),
   );
 }
 
@@ -48,12 +46,16 @@ class _PriceForm extends StatefulWidget {
 class _PriceFormState extends State<_PriceForm> {
   final _formKey = GlobalKey<FormState>();
   late final _name = TextEditingController(text: widget.existing?.name);
-  late final _average = TextEditingController(text: _text(widget.existing?.average));
+  late final _average = TextEditingController(
+    text: _text(widget.existing?.average),
+  );
   late final _low = TextEditingController(text: _text(widget.existing?.low));
   late final _high = TextEditingController(text: _text(widget.existing?.high));
   late final _note = TextEditingController(text: widget.existing?.note);
   late PriceCategory _category =
-      widget.existing?.category ?? widget.initialCategory ?? PriceCategory.other;
+      widget.existing?.category ??
+      widget.initialCategory ??
+      PriceCategory.other;
   String? _rangeError;
 
   static const _numberKeyboard = TextInputType.numberWithOptions(decimal: true);
@@ -97,7 +99,9 @@ class _PriceFormState extends State<_PriceForm> {
     final low = _parse(_low.text) ?? average;
     final high = _parse(_high.text) ?? average;
     if (low > average || high < average) {
-      setState(() => _rangeError = 'The average must be between lowest and highest');
+      setState(
+        () => _rangeError = 'The average must be between lowest and highest',
+      );
       return;
     }
 
@@ -105,7 +109,8 @@ class _PriceFormState extends State<_PriceForm> {
       context,
       PriceSaved(
         PriceItem(
-          id: widget.existing?.id ??
+          id:
+              widget.existing?.id ??
               'custom_${DateTime.now().microsecondsSinceEpoch}',
           name: _name.text.trim(),
           category: _category,
@@ -167,7 +172,9 @@ class _PriceFormState extends State<_PriceForm> {
                 child: TextFormField(
                   controller: _low,
                   keyboardType: _numberKeyboard,
-                  decoration: const InputDecoration(labelText: 'Lowest (optional)'),
+                  decoration: const InputDecoration(
+                    labelText: 'Lowest (optional)',
+                  ),
                   validator: _validateOptional,
                 ),
               ),
@@ -175,7 +182,9 @@ class _PriceFormState extends State<_PriceForm> {
                 child: TextFormField(
                   controller: _high,
                   keyboardType: _numberKeyboard,
-                  decoration: const InputDecoration(labelText: 'Highest (optional)'),
+                  decoration: const InputDecoration(
+                    labelText: 'Highest (optional)',
+                  ),
                   validator: _validateOptional,
                 ),
               ),

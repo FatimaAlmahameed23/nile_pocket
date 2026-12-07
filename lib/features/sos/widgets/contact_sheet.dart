@@ -28,8 +28,9 @@ class _ContactFormState extends State<_ContactForm> {
   final _formKey = GlobalKey<FormState>();
   late final _name = TextEditingController(text: widget.existing?.name);
   late final _value = TextEditingController(text: widget.existing?.value);
-  late final _description =
-      TextEditingController(text: widget.existing?.description);
+  late final _description = TextEditingController(
+    text: widget.existing?.description,
+  );
   late ContactType _type = widget.existing?.type ?? ContactType.phone;
 
   @override
@@ -57,7 +58,8 @@ class _ContactFormState extends State<_ContactForm> {
     Navigator.pop(
       context,
       PersonalContact(
-        id: widget.existing?.id ??
+        id:
+            widget.existing?.id ??
             DateTime.now().microsecondsSinceEpoch.toString(),
         name: _name.text.trim(),
         type: _type,
@@ -99,8 +101,9 @@ class _ContactFormState extends State<_ContactForm> {
           ),
           TextFormField(
             controller: _value,
-            keyboardType:
-                _type.isPhone ? TextInputType.phone : TextInputType.text,
+            keyboardType: _type.isPhone
+                ? TextInputType.phone
+                : TextInputType.text,
             decoration: InputDecoration(
               labelText: _type.label,
               hintText: _type.valueHint,

@@ -34,7 +34,10 @@ class SosController extends ChangeNotifier {
   }
 
   Future<void> deleteContact(String id) async {
-    _contacts = [for (final c in _contacts) if (c.id != id) c];
+    _contacts = [
+      for (final c in _contacts)
+        if (c.id != id) c,
+    ];
     notifyListeners();
     await _storage.saveContacts(_contacts);
   }

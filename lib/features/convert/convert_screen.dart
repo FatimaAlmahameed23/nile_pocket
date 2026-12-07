@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nile_pocket/core/widgets/app_bar_title.dart';
 import 'package:nile_pocket/core/currency/rates_controller.dart';
 import 'package:nile_pocket/core/theme/app_theme.dart';
 import 'package:nile_pocket/core/utils/formatters.dart';
@@ -26,8 +27,9 @@ class _ConvertScreenState extends State<ConvertScreen> {
   void initState() {
     super.initState();
     _controller = ConvertController(widget.rates);
-    _amountText =
-        TextEditingController(text: _controller.amount.toStringAsFixed(0));
+    _amountText = TextEditingController(
+      text: _controller.amount.toStringAsFixed(0),
+    );
   }
 
   @override
@@ -40,17 +42,14 @@ class _ConvertScreenState extends State<ConvertScreen> {
   Future<void> _editRates() async {
     final result = await showRatesSheet(context, _controller.rates);
     if (result == null) return;
-    await _controller.updateRates(
-      egpPerUsd: result.egp,
-      jodPerUsd: result.jod,
-    );
+    await _controller.updateRates(egpPerUsd: result.egp, jodPerUsd: result.jod);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Convert'),
+        title: const AppBarTitle('Convert'),
         actions: [
           IconButton(
             tooltip: 'Edit rates',

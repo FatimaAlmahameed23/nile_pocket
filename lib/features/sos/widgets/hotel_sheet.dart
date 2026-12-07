@@ -25,8 +25,9 @@ class _HotelFormState extends State<_HotelForm> {
   late final _name = TextEditingController(text: widget.current.name);
   late final _phone = TextEditingController(text: widget.current.phone);
   late final _address = TextEditingController(text: widget.current.address);
-  late final _addressArabic =
-      TextEditingController(text: widget.current.addressArabic);
+  late final _addressArabic = TextEditingController(
+    text: widget.current.addressArabic,
+  );
   late final _room = TextEditingController(text: widget.current.room);
   late final _notes = TextEditingController(text: widget.current.notes);
 

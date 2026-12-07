@@ -11,13 +11,19 @@ class ContactsTab extends StatelessWidget {
 
   final SosController controller;
 
-  Future<void> _addOrEdit(BuildContext context, [PersonalContact? existing]) async {
+  Future<void> _addOrEdit(
+    BuildContext context, [
+    PersonalContact? existing,
+  ]) async {
     final result = await showContactSheet(context, existing: existing);
     if (result == null) return;
     await controller.saveContact(result);
   }
 
-  Future<void> _confirmDelete(BuildContext context, PersonalContact contact) async {
+  Future<void> _confirmDelete(
+    BuildContext context,
+    PersonalContact contact,
+  ) async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
@@ -41,7 +47,9 @@ class ContactsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final contacts = controller.contacts;
-    if (contacts.isEmpty) return _EmptyContacts(onAdd: () => _addOrEdit(context));
+    if (contacts.isEmpty) {
+      return _EmptyContacts(onAdd: () => _addOrEdit(context));
+    }
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
@@ -80,7 +88,11 @@ class _EmptyContacts extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           spacing: 12,
           children: [
-            const Icon(Icons.contacts_outlined, size: 56, color: AppColors.brown),
+            const Icon(
+              Icons.contacts_outlined,
+              size: 56,
+              color: AppColors.brown,
+            ),
             const Text(
               'No contacts yet',
               style: TextStyle(

@@ -29,7 +29,9 @@ class ResultCard extends StatelessWidget {
           const Text(
             'You get',
             style: TextStyle(
-                color: AppColors.sand, fontWeight: FontWeight.w600),
+              color: AppColors.sand,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           const SizedBox(height: 8),
           FittedBox(

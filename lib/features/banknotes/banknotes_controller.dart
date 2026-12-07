@@ -20,13 +20,13 @@ class BanknotesController extends ChangeNotifier {
 
   /// What one note is worth in each of the other currencies.
   List<({Currency currency, double value})> equivalentsOf(Banknote note) => [
-        for (final c in Currency.values)
-          if (c != note.currency)
-            (
-              currency: c,
-              value: rates.convert(note.value.toDouble(), note.currency, c),
-            ),
-      ];
+    for (final c in Currency.values)
+      if (c != note.currency)
+        (
+          currency: c,
+          value: rates.convert(note.value.toDouble(), note.currency, c),
+        ),
+  ];
 
   void select(Currency c) {
     if (c == selected) return;

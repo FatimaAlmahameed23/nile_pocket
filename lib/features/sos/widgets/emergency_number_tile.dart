@@ -36,7 +36,10 @@ class EmergencyNumberTile extends StatelessWidget {
                 if (item.note.isNotEmpty)
                   Text(
                     item.note,
-                    style: const TextStyle(color: AppColors.brown, fontSize: 12),
+                    style: const TextStyle(
+                      color: AppColors.brown,
+                      fontSize: 12,
+                    ),
                   ),
               ],
             ),

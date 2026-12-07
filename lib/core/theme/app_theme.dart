@@ -29,7 +29,7 @@ ThemeData buildAppTheme() {
       foregroundColor: AppColors.darkBrown,
       elevation: 0,
       scrolledUnderElevation: 0,
-      centerTitle: true,
+      centerTitle: false,
       titleTextStyle: TextStyle(
         color: AppColors.darkBrown,
         fontSize: 20,

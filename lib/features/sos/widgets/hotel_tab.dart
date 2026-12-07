@@ -20,9 +20,9 @@ class HotelTab extends StatelessWidget {
 
   /// Google Maps search link. Opens the Maps app if installed.
   Uri _mapsUri(HotelInfo h) => Uri.https('www.google.com', '/maps/search/', {
-        'api': '1',
-        'query': [h.name, h.address].where((s) => s.isNotEmpty).join(', '),
-      });
+    'api': '1',
+    'query': [h.name, h.address].where((s) => s.isNotEmpty).join(', '),
+  });
 
   @override
   Widget build(BuildContext context) {
