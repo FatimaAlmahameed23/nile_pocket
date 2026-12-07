@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nile_pocket/features/sos/hotel_info.dart';
-import 'package:nile_pocket/features/sos/widgets/sheet_frame.dart';
+import 'package:nile_pocket/core/widgets/sheet_frame.dart';
 
 /// Returns the edited hotel info, or null if the sheet was closed.
 Future<HotelInfo?> showHotelSheet(BuildContext context, HotelInfo current) {

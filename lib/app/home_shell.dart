@@ -20,7 +20,7 @@ class _HomeShellState extends State<HomeShell> {
     ConvertScreen(rates: _rates),
     BanknotesScreen(rates: _rates),
     const SosScreen(),
-    const PricesScreen(),
+    PricesScreen(rates: _rates),
   ];
 
   @override
@@ -43,8 +43,14 @@ class _HomeShellState extends State<HomeShell> {
         selectedIndex: _index,
         onDestinationSelected: (i) => setState(() => _index = i),
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.currency_exchange), label: 'Convert'),
-          NavigationDestination(icon: Icon(Icons.payments_outlined), label: 'Banknotes'),
+          NavigationDestination(
+            icon: Icon(Icons.currency_exchange),
+            label: 'Convert',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.payments_outlined),
+            label: 'Banknotes',
+          ),
           NavigationDestination(icon: Icon(Icons.sos), label: 'SOS'),
           NavigationDestination(icon: Icon(Icons.price_check), label: 'Prices'),
         ],
