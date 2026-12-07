@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:nile_pocket/core/currency/rates_controller.dart';
 import 'package:nile_pocket/core/theme/app_theme.dart';
 import 'package:nile_pocket/core/utils/formatters.dart';
 import 'package:nile_pocket/features/convert/convert_controller.dart';
@@ -8,22 +9,25 @@ import 'package:nile_pocket/features/convert/widgets/rates_sheet.dart';
 import 'package:nile_pocket/features/convert/widgets/result_card.dart';
 
 class ConvertScreen extends StatefulWidget {
-  const ConvertScreen({super.key});
+  const ConvertScreen({super.key, required this.rates});
+
+  /// Shared rates, created once in HomeShell.
+  final RatesController rates;
 
   @override
   State<ConvertScreen> createState() => _ConvertScreenState();
 }
 
 class _ConvertScreenState extends State<ConvertScreen> {
-  final _controller = ConvertController();
+  late final ConvertController _controller;
   late final TextEditingController _amountText;
 
   @override
   void initState() {
     super.initState();
+    _controller = ConvertController(widget.rates);
     _amountText =
         TextEditingController(text: _controller.amount.toStringAsFixed(0));
-    _controller.init();
   }
 
   @override

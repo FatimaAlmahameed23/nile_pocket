@@ -1,23 +1,20 @@
 import 'package:flutter/foundation.dart';
-import 'package:nile_pocket/features/convert/currency.dart';
-import 'package:nile_pocket/features/convert/exchange_rates.dart';
-import 'package:nile_pocket/features/convert/rates_storage.dart';
+import 'package:nile_pocket/core/currency/currency.dart';
+import 'package:nile_pocket/core/currency/exchange_rates.dart';
+import 'package:nile_pocket/core/currency/rates_controller.dart';
 
 class ConvertController extends ChangeNotifier {
-  ConvertController({RatesStorage? storage})
-      : _storage = storage ?? RatesStorage();
+  ConvertController(this._rates) {
+    _rates.addListener(notifyListeners);
+  }
 
-  final RatesStorage _storage;
+  final RatesController _rates;
 
   Currency from = Currency.usd;
   Currency to = Currency.egp;
   double amount = 100;
-  ExchangeRates rates = ExchangeRates.defaults;
 
-  Future<void> init() async {
-    rates = await _storage.load();
-    notifyListeners();
-  }
+  ExchangeRates get rates => _rates.rates;
 
   double get result => rates.convert(amount, from, to);
 
@@ -55,10 +52,12 @@ class ConvertController extends ChangeNotifier {
   Future<void> updateRates({
     required double egpPerUsd,
     required double jodPerUsd,
-  }) async {
-    if (egpPerUsd <= 0 || jodPerUsd <= 0) return;
-    rates = ExchangeRates(jodPerUsd: jodPerUsd, egpPerUsd: egpPerUsd);
-    notifyListeners();
-    await _storage.save(rates);
+  }) =>
+      _rates.update(egpPerUsd: egpPerUsd, jodPerUsd: jodPerUsd);
+
+  @override
+  void dispose() {
+    _rates.removeListener(notifyListeners);
+    super.dispose();
   }
 }

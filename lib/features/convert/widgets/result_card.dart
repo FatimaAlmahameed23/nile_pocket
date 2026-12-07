@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nile_pocket/core/theme/app_theme.dart';
-import 'package:nile_pocket/features/convert/currency.dart';
-import 'package:nile_pocket/features/convert/widgets/currency_chips.dart';
+import 'package:nile_pocket/core/currency/currency.dart';
+import 'package:nile_pocket/core/widgets/currency_chips.dart';
 
 class ResultCard extends StatelessWidget {
   const ResultCard({

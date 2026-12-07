@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nile_pocket/core/theme/app_theme.dart';
 import 'package:nile_pocket/core/utils/formatters.dart';
-import 'package:nile_pocket/features/convert/currency.dart';
+import 'package:nile_pocket/core/currency/currency.dart';
 
 class OtherCurrenciesList extends StatelessWidget {
   const OtherCurrenciesList({super.key, required this.items});

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nile_pocket/core/theme/app_theme.dart';
-import 'package:nile_pocket/features/convert/exchange_rates.dart';
+import 'package:nile_pocket/core/currency/exchange_rates.dart';
 
 /// Returns the new rates, or null if the user dismissed the sheet.
 Future<({double egp, double jod})?> showRatesSheet(
