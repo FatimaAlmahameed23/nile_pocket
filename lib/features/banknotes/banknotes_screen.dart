@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nile_pocket/core/currency/rates_controller.dart';
 import 'package:nile_pocket/core/theme/app_theme.dart';
-import 'package:nile_pocket/core/utils/formatters.dart';
 import 'package:nile_pocket/core/widgets/currency_chips.dart';
 import 'package:nile_pocket/features/banknotes/banknotes_controller.dart';
 import 'package:nile_pocket/features/banknotes/widgets/banknote_card.dart';
@@ -38,7 +37,6 @@ class _BanknotesScreenState extends State<BanknotesScreen> {
         listenable: _controller,
         builder: (context, _) {
           final c = _controller;
-          final r = c.rates;
 
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
