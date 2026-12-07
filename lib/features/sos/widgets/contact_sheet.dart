@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nile_pocket/features/sos/personal_contact.dart';
-import 'package:nile_pocket/features/sos/widgets/sheet_frame.dart';
+import 'package:nile_pocket/core/widgets/sheet_frame.dart';
 
 /// Returns the new/edited contact, or null if the sheet was closed.
 Future<PersonalContact?> showContactSheet(
