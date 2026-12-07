@@ -1,5 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:nile_pocket/features/convert/exchange_rates.dart';
+import 'package:nile_pocket/core/currency/exchange_rates.dart';
 
 class RatesStorage {
   static const _jodKey = 'jod_per_usd';
