@@ -100,4 +100,6 @@ flutter run
 **Fatima Almahameed**, Mobile Developer, Amman, Jordan
 GitHub: [@FatimaAlmahameed23](https://github.com/FatimaAlmahameed23)
 
-## apk download: https://github.com/FatimaAlmahameed23/nile_pocket/releases
+## 📥 Download
+
+You can download the latest Android APK from the [Releases page](https://github.com/FatimaAlmahameed23/nile_pocket/releases).
